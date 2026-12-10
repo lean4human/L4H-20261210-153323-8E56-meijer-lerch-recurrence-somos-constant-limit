@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At j=0 the kernel summand equals 1. Every real denominator has positive base j+1.",
+      "clause": "kernel-definition",
+      "conclusion": "The displayed specialization gives the same kernel as a112302LerchKernel at each exponent used by LP.",
+      "definitions": "The series is the defining Lerch series at z=1/2 and q=1, with real term (1/2)^j divided by (j+1)^s.",
+      "dependencies": "The target uses Mathlib’s real arithmetic and infinite sum over ℕ. It expands the Lerch specialization directly.",
+      "hypotheses": "The conjecture uses only positive natural exponents. The fixed Lerch parameters are built into the Lean definition.",
+      "nonvacuity": "The kernel summability conjunct supplies convergence for every exponent used in the recurrence.",
+      "quantifiers": "The frozen text defines K_s for every positive integer s and sums over all natural j.",
+      "scope_and_credit": "The definition specializes the Lerch function named by Meijer in the 2016 OEIS comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The separate value a₀=1 covers index zero. At index 1 the formula reads a₁=K₁a₀.",
+      "clause": "recurrence-and-initial-value",
+      "conclusion": "The equality has a_n on the left and the OEIS convolution multiplied by 1/n on the right.",
+      "definitions": "The finite sum over Fin n is indexed by 0 through n−1 and weights each a_k by K_(n−k).",
+      "dependencies": "Mathlib supplies finite sums and the natural-to-real cast for the factor 1/(n:ℝ).",
+      "hypotheses": "Every recurrence index satisfies n>0 and every predecessor satisfies k<n. The equation uses a real reciprocal of n.",
+      "nonvacuity": "Each positive step uses only earlier terms with defined kernel values. The existence conjunct supplies a sequence that satisfies all steps.",
+      "quantifiers": "For each real sequence indexed by ℕ, the source predicate checks a₀=1 and an equality for every positive n.",
+      "scope_and_credit": "The initial value and recurrence are Meijer’s definitions in the OEIS A112302 COMMENTS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain includes n=0, where only the initial value applies. The last predecessor k=n−1 has exponent 1.",
+      "clause": "domains-and-fixed-parameters",
+      "conclusion": "These restrictions pick the exact source sequences to which the existence, uniqueness and convergence clauses refer.",
+      "definitions": "The codomain is ℝ. The Lerch arguments 1/2 and 1 occur in the numerator and shifted denominator of the series.",
+      "dependencies": "The natural bound carried by Fin n and the natural-to-real cast encode the stated arithmetic domains.",
+      "hypotheses": "The hypotheses use 0<n and k:Fin n. Positivity of n−k follows from the defining property k.val<n.",
+      "nonvacuity": "For n>0 the finite index set has n entries, including 0. The source predicate is realized by the unique sequence in the target.",
+      "quantifiers": "The text and Lean use all natural sequence indices, positive n for recurrence steps and every predecessor k<n at such a step.",
+      "scope_and_credit": "The restrictions make explicit the indices and fixed Lerch parameters implicit in Meijer’s recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The term j=0 equals log(1)/2=0. For j≥1, setting m=j+1 gives exactly the OEIS series over m≥2.",
+      "clause": "somos-constant-definition",
+      "conclusion": "The exponential gives the real Somos constant identified by the decimal expansion of OEIS A112302.",
+      "definitions": "The target defines the exponential of the sum with term log(j+1)/2^(j+1), which is the OEIS logarithmic expression.",
+      "dependencies": "Mathlib supplies Real.log, Real.exp and the natural-indexed real infinite sum in the constant definition.",
+      "hypotheses": "The real logarithm is taken at the positive argument j+1. Each denominator is a positive power of 2.",
+      "nonvacuity": "The separate logarithmic summability clause establishes convergence of the series inside the exponential.",
+      "quantifiers": "The constant is one real number. Its logarithmic series ranges over all natural j.",
+      "scope_and_credit": "Sondow’s product and Bhatt’s logarithmic expression in FORMULA identify the constant. The A112302 entry lists its digits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The term at j=0 equals 1. For every j, the denominator is at least 1 and the numerator is nonnegative.",
+      "clause": "kernel-summability",
+      "conclusion": "Summable states convergence of the real series that defines K_s for each permitted exponent.",
+      "definitions": "The summand agrees term by term with the kernel definition, including the base 1/2 and denominator (j+1)^s.",
+      "dependencies": "The fixed theorem’s first conjunct proves Mathlib’s Summable for precisely this family of summands.",
+      "hypotheses": "The quantifier assumes 0<s. The summability of the kernel is one of the required conclusions.",
+      "nonvacuity": "The assertion establishes the existence of each required real sum. In particular every recurrence exponent n−k is covered.",
+      "quantifiers": "The first target conjunct quantifies over every positive natural exponent s and sums terms over all j in ℕ.",
+      "scope_and_credit": "The frozen manuscript adds this well-definedness obligation explicitly to the kernel in Meijer’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first term vanishes, so the reindexing j+1 recovers the OEIS lower bound of 2 without an extra contribution.",
+      "clause": "log-series-summability",
+      "conclusion": "Summable requires convergence of the series inside the exponential defining the Somos constant.",
+      "definitions": "Its term Real.log(j+1)/2^(j+1) agrees with the term used inside the frozen definition of the constant.",
+      "dependencies": "The fixed theorem’s second conjunct proves Mathlib’s Summable for the exact logarithmic summand.",
+      "hypotheses": "The log arguments j+1 are positive and the denominators are nonzero at all indices.",
+      "nonvacuity": "Summability makes the infinite sum in the constant definition agree with the sum of its terms.",
+      "quantifiers": "The second target conjunct concerns a single series of real terms indexed by every natural j.",
+      "scope_and_credit": "This is the frozen well-definedness claim for Bhatt’s FORMULA expression in OEIS A112302.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is fixed by the initial value. For each positive index, the recurrence uses only strictly earlier indices.",
+      "clause": "unique-real-sequence",
+      "conclusion": "The target asserts that one such real sequence exists and that every other such sequence equals it.",
+      "definitions": "The predicate a112302LPSource combines a 0 = 1 with the recurrence equation for all positive n.",
+      "dependencies": "The fixed theorem proves existence and uniqueness for the definition with the same real domain and all finite sums.",
+      "hypotheses": "A witness must realize both the initial condition and every recurrence step with the same fixed kernel.",
+      "nonvacuity": "The existence part of ∃! supplies the witness needed for the universal convergence claim to apply.",
+      "quantifiers": "The existential uniqueness quantifier ranges over the full function space ℕ → ℝ.",
+      "scope_and_credit": "The manuscript makes explicit the existence and uniqueness implicit in Meijer’s recursive definition of LP.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The limit concerns arbitrarily large natural indices. The initial value and all finite positive steps enter through the source predicate.",
+      "clause": "convergence-to-somos-constant",
+      "conclusion": "The direction is a_n approaching the specified real Somos constant as n tends to infinity.",
+      "definitions": "Filter.atTop sends n to infinity and nhds a112302SomosConstant gives the real limit stated by Meijer.",
+      "dependencies": "Mathlib’s real neighborhood filter encodes convergence. The fixed theorem’s final conjunct gives exactly that filter statement.",
+      "hypotheses": "The sole sequence premise is the initial value and positive-index recurrence encoded by a112302LPSource.",
+      "nonvacuity": "The preceding unique-existence conjunct provides an actual source sequence, so the convergence implication has a witness.",
+      "quantifiers": "The final conjunct quantifies over every function a:ℕ→ℝ and applies whenever a satisfies the exact source predicate.",
+      "scope_and_credit": "Meijer posed the LP-limit conjecture. The fixed Trureturing theorem supplies its full positive resolution. The archive credits Coffey for the intermediate constant evaluation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3459d8f30ed0eede153b09d0ae18a27b247c8d0539fd1900158f0bcc7b2c2b58",
+  "repository": "lean4human/L4H-20261210-153323-8E56-meijer-lerch-recurrence-somos-constant-limit",
+  "reviewer_operation": "site-review-peg4uiFfLpw_bZCu9zV1xi5_hrnd8gHwB114_QHXkxs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen source accounts for the full OEIS A112302 LP limit conjecture, including the initial value, the convolution over every predecessor at each positive index and the stated real Somos limit. The eight clauses cover the kernel, recurrence, domains and fixed parameters, constant and all four Lean conjuncts. The COMMENTS entry contains one conjecture. Its adjacent sequence references and multinomial-coefficient observation supply context. The FORMULA section identifies the constant. The complete later Lean resolution is recorded in its own fixed citation.",
+  "source_digest": "9366a39765a490eeff1444e9a4c34299b50f40b3704ba63820f1defb73e43b81",
+  "target_id": "proposition"
+}

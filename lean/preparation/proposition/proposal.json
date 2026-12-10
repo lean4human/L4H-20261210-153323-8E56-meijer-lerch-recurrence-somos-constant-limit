@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $s$, let $K_s$ be the following value of the Lerch transcendent\n\n$$\nK_s=\\Phi\\!\\left(\\tfrac12,s,1\\right)=\\sum_{j=0}^{\\infty}\\frac{(1/2)^j}{(j+1)^s}.\n$$",
+      "id": "kernel-definition",
+      "lean_fragment": "noncomputable def a112302LerchKernel (s : ℕ) : ℝ :=\n  ∑' j : ℕ, (1 / 2 : ℝ)^j / ((j : ℝ) + 1)^s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A real sequence $a=(a_n)_{n\\ge 0}$ satisfies Meijer’s recurrence if $a_0=1$ and\n\n$$\na_n=\\frac{1}{n}\\sum_{k=0}^{n-1}K_{n-k}\\,a_k \\qquad(n\\ge 1).\n$$",
+      "id": "recurrence-and-initial-value",
+      "lean_fragment": "def a112302LPSource (a : ℕ → ℝ) : Prop :=\n  a 0 = 1 ∧ ∀ n : ℕ, 0 < n →\n    a n = (1 / (n : ℝ)) *\n      ∑ k : Fin n, a112302LerchKernel (n - k.val) * a k.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence is indexed by the nonnegative integers and takes values in $\\mathbb{R}$. The recurrence is imposed for positive integers $n$, so each predecessor index $k$ satisfies $k<n$ and each exponent $n-k$ is positive. The Lerch parameters $z=\\tfrac12$ and $q=1$ are fixed.",
+      "id": "domains-and-fixed-parameters",
+      "lean_fragment": "noncomputable def a112302LerchKernel (s : ℕ) : ℝ :=\n  ∑' j : ℕ, (1 / 2 : ℝ)^j / ((j : ℝ) + 1)^s\n\nnoncomputable def a112302SomosConstant : ℝ :=\n  Real.exp (∑' j : ℕ, Real.log ((j : ℝ) + 1) / (2 : ℝ)^(j + 1))\n\ndef a112302LPSource (a : ℕ → ℝ) : Prop :=\n  a 0 = 1 ∧ ∀ n : ℕ, 0 < n →\n    a n = (1 / (n : ℝ)) *\n      ∑ k : Fin n, a112302LerchKernel (n - k.val) * a k.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\sigma$ be the Somos constant, whose decimal digits are listed in OEIS A112302\n\n$$\n\\sigma=\\exp\\!\\left(\\sum_{j=0}^{\\infty}\\frac{\\log(j+1)}{2^{j+1}}\\right).\n$$",
+      "id": "somos-constant-definition",
+      "lean_fragment": "noncomputable def a112302SomosConstant : ℝ :=\n  Real.exp (∑' j : ℕ, Real.log ((j : ℝ) + 1) / (2 : ℝ)^(j + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that each series defining $K_s$ and the series inside the exponential defining $\\sigma$ converge",
+      "id": "kernel-summability",
+      "lean_fragment": "  (∀ s : ℕ, 0 < s →\n    Summable (fun j : ℕ => (1 / 2 : ℝ)^j / ((j : ℝ) + 1)^s))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that each series defining $K_s$ and the series inside the exponential defining $\\sigma$ converge",
+      "id": "log-series-summability",
+      "lean_fragment": "Summable (fun j : ℕ => Real.log ((j : ℝ) + 1) / (2 : ℝ)^(j + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that exactly one real sequence satisfies the recurrence with its initial value",
+      "id": "unique-real-sequence",
+      "lean_fragment": "(∃! a : ℕ → ℝ, a112302LPSource a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Meijer conjectured that $a_n\\to\\sigma$ as $n\\to\\infty$. Show that each series defining $K_s$ and the series inside the exponential defining $\\sigma$ converge, that exactly one real sequence satisfies the recurrence with its initial value, and that every such sequence converges to $\\sigma$.",
+      "id": "convergence-to-somos-constant",
+      "lean_fragment": "  (∀ a : ℕ → ℝ, a112302LPSource a →\n    Filter.Tendsto a Filter.atTop (nhds a112302SomosConstant))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3a03e156096aa25c5977652c7f9fcab063533661",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition requires summability for every positive-integer kernel exponent, summability of the logarithmic series, existence of exactly one real sequence with the prescribed initial value and recurrence, and convergence for every such sequence.",
+      "credit": "Johannes W. Meijer posed the conjecture on 27 June 2016 in OEIS A112302. Jonathan Sondow and Jwalin Bhatt supplied the cited formulas for the constant. Coffey’s preprint supplies the intermediate series identity credited by the archive. Trureturing supplies the fixed Lean theorem proving the full registered proposition.",
+      "motivation": "Meijer’s OEIS conjecture asks whether a real sequence defined by a Lerch convolution tends to the Somos quadratic recurrence constant. The statement specifies the kernel, the real constant and the sequence before asserting the limit.",
+      "statement": "For each positive integer $s$, let $K_s$ be the following value of the Lerch transcendent\n\n$$\nK_s=\\Phi\\!\\left(\\tfrac12,s,1\\right)=\\sum_{j=0}^{\\infty}\\frac{(1/2)^j}{(j+1)^s}.\n$$\n\nA real sequence $a=(a_n)_{n\\ge 0}$ satisfies Meijer’s recurrence if $a_0=1$ and\n\n$$\na_n=\\frac{1}{n}\\sum_{k=0}^{n-1}K_{n-k}\\,a_k \\qquad(n\\ge 1).\n$$\n\nLet $\\sigma$ be the Somos constant, whose decimal digits are listed in OEIS A112302\n\n$$\n\\sigma=\\exp\\!\\left(\\sum_{j=0}^{\\infty}\\frac{\\log(j+1)}{2^{j+1}}\\right).\n$$\n\nMeijer conjectured that $a_n\\to\\sigma$ as $n\\to\\infty$. Show that each series defining $K_s$ and the series inside the exponential defining $\\sigma$ converge, that exactly one real sequence satisfies the recurrence with its initial value, and that every such sequence converges to $\\sigma$.",
+      "title": "Meijer’s Lerch recurrence limit conjecture for the Somos constant"
+    },
+    "zh": {
+      "contribution": "冻结命题要求证明每个正整数指数对应的勒奇级数可和、定义常数的对数级数可和、满足指定初值和递推的实数列存在且唯一，以及每个这样的数列都收敛到索莫斯常数。",
+      "credit": "Johannes W. Meijer 于 2016 年 6 月 27 日在 OEIS A112302 提出猜想。Jonathan Sondow 与 Jwalin Bhatt 提供所引的常数公式。档案把中间级数的求值归于 Coffey 的预印本。Trureturing 的固定 Lean 定理证明完整冻结命题。",
+      "motivation": "Johannes W. Meijer 在 OEIS A112302 中提出猜想，询问由勒奇卷积递推确定的实数列是否趋于索莫斯二次递推常数。冻结题面给出了勒奇核、常数与数列的定义。",
+      "statement": "对每个正整数 $s$，记勒奇超越函数的下列取值为 $K_s$。\n\n$$\nK_s=\\Phi\\!\\left(\\tfrac12,s,1\\right)=\\sum_{j=0}^{\\infty}\\frac{(1/2)^j}{(j+1)^s}.\n$$\n\n称实数列 $a=(a_n)_{n\\ge 0}$ 满足梅耶尔的递推，若 $a_0=1$ 且对每个正整数 $n$ 均有下式。\n\n$$\na_n=\\frac{1}{n}\\sum_{k=0}^{n-1}K_{n-k}\\,a_k \\qquad(n\\ge 1).\n$$\n\n记索莫斯常数为 $\\sigma$，其十进制数位见 OEIS A112302。\n\n$$\n\\sigma=\\exp\\!\\left(\\sum_{j=0}^{\\infty}\\frac{\\log(j+1)}{2^{j+1}}\\right).\n$$\n\n梅耶尔猜想，当 $n\\to\\infty$ 时，$a_n\\to\\sigma$。证明定义各个 $K_s$ 的级数与定义 $\\sigma$ 时指数中的级数都收敛，恰有一个实数列满足上述初值和递推式，并且每个满足这两项条件的数列都收敛到 $\\sigma$。",
+      "title": "梅耶尔关于勒奇递推收敛于索莫斯常数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153323-8E56-meijer-lerch-recurrence-somos-constant-limit",
+  "review_scope": {
+    "boundary_cases": "The initial value handles n=0. At n=1 the recurrence has the single predecessor k=0 and exponent 1. The Lerch term at j=0 equals 1, while the logarithmic term at j=0 equals 0.",
+    "correspondence": {
+      "conclusion": "The target conjoins the two summability statements, unique existence of a source sequence and convergence at Filter.atTop to the neighborhood filter of the stated Somos constant for every source sequence.",
+      "correspondence": "The recurrence sum over Fin n runs from 0 through n−1. Replacing OEIS’s logarithmic summation index by j+1 and adjoining the zero term at 1 gives the Lean constant. The positive-index Lerch specialization and limit direction agree with the original comment.",
+      "definitions": "The Lean definitions specialize the Lerch series at z=1/2 and q=1, define the Somos constant using the exponential of the logarithmic series, and package the initial value and positive-index recurrence in a112302LPSource.",
+      "hypotheses": "The real sequence is indexed by natural numbers. The source predicate uses the initial value 1 and the recurrence for every positive index. Its predecessor indices lie in Fin n, so the kernel exponent n−k is positive.",
+      "reviewer": "site-review-peg4uiFfLpw_bZCu9zV1xi5_hrnd8gHwB114_QHXkxs",
+      "scope": "The original conjecture is the LP limit in Meijer’s OEIS comment. The frozen statement explicitly requires summability and unique existence to justify the definitions. The fixed Trureturing theorem covers every conjunct.",
+      "source_statement": "OEIS A112302 COMMENTS gives the initial value LP(0)=1, the convolution with Phi(1/2,n−k,1) for positive n and the conjecture that LP tends to the real constant whose decimal digits the entry lists."
+    },
+    "dependencies": "The frozen target imports Mathlib for real arithmetic, finite sums, infinite summation and filters. The evidence for complete resolution is the fixed Trureturing theorem. Coffey’s cited identity credits an intermediate constant evaluation.",
+    "domains": "The sequence has type ℕ → ℝ. The kernel exponent s is positive in its summability claim, j ranges over all naturals in both infinite series, and k lies in Fin n for each positive recurrence index.",
+    "nonvacuity": "The target requires an actual real sequence and proves uniqueness with ∃!. It also requires summability for both uses of the infinite sum, so the limit assertion refers to the intended objects.",
+    "preparer": "site-publication-3a03e156096aa25c5977652c7f9fcab063533661",
+    "reviewer": "site-review-peg4uiFfLpw_bZCu9zV1xi5_hrnd8gHwB114_QHXkxs",
+    "source_sha256": "9366a39765a490eeff1444e9a4c34299b50f40b3704ba63820f1defb73e43b81",
+    "target_digest": "452b6e0df0378346c93484fbd1b5d93de6e53df331b261df74637dc137b26e31"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johannes W. Meijer"
+    ],
+    "locator": "OEIS A112302, COMMENTS, Johannes W. Meijer’s 27 June 2016 entry, the paragraph beginning “With Phi(z, p, q) the Lerch transcendent”. https://oeis.org/A112302#:~:text=Conjecture%3A%20Lim_%7Bn%20%2D%3E%20infinity%7D%20LP%28n%29",
+    "path": "README.md",
+    "prior_credit": "Johannes W. Meijer posed the LP-limit conjecture on 27 June 2016. Jonathan Sondow and Jwalin Bhatt supplied the constant formulas cited in A112302. Coffey’s 2015 preprint, Proposition 5(b), equation (1.25) at $t=2$, evaluates the intermediate constant series. Trureturing’s D5.S1.Recurrence.LerchSomosLimit.result proves the full recurrence-limit statement.",
+    "revision": "3a03e156096aa25c5977652c7f9fcab063533661",
+    "sha256": "9366a39765a490eeff1444e9a4c34299b50f40b3704ba63820f1defb73e43b81"
+  },
+  "source_digest": "9366a39765a490eeff1444e9a4c34299b50f40b3704ba63820f1defb73e43b81",
+  "sources": {
+    "README.md": {
+      "sha256": "9366a39765a490eeff1444e9a4c34299b50f40b3704ba63820f1defb73e43b81"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def a112302LerchKernel (s : ℕ) : ℝ :=\n  ∑' j : ℕ, (1 / 2 : ℝ)^j / ((j : ℝ) + 1)^s\n\nnoncomputable def a112302SomosConstant : ℝ :=\n  Real.exp (∑' j : ℕ, Real.log ((j : ℝ) + 1) / (2 : ℝ)^(j + 1))\n\ndef a112302LPSource (a : ℕ → ℝ) : Prop :=\n  a 0 = 1 ∧ ∀ n : ℕ, 0 < n →\n    a n = (1 / (n : ℝ)) *\n      ∑ k : Fin n, a112302LerchKernel (n - k.val) * a k.val\n\ndef wishpool_target_prop : Prop :=\n  (∀ s : ℕ, 0 < s →\n    Summable (fun j : ℕ => (1 / 2 : ℝ)^j / ((j : ℝ) + 1)^s)) ∧\n  Summable (fun j : ℕ => Real.log ((j : ℝ) + 1) / (2 : ℝ)^(j + 1)) ∧\n  (∃! a : ℕ → ℝ, a112302LPSource a) ∧\n  (∀ a : ℕ → ℝ, a112302LPSource a →\n    Filter.Tendsto a Filter.atTop (nhds a112302SomosConstant))\n",
+    "state": "preparing",
+    "target_digest": "452b6e0df0378346c93484fbd1b5d93de6e53df331b261df74637dc137b26e31"
+  },
+  "target_id": "proposition"
+}
