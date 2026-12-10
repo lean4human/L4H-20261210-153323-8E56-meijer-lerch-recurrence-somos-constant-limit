@@ -24,6 +24,30 @@
           "value": "该猜想把由勒奇超越函数构成的线性卷积递推与索莫斯常数联系起来。级数的可和性与递推数列的唯一存在性保证极限等式中的对象有明确的定义。"
         }
       },
+      "review": {
+        "boundary_cases": "The initial value handles n=0. At n=1 the recurrence has the single predecessor k=0 and exponent 1. The Lerch term at j=0 equals 1, while the logarithmic term at j=0 equals 0.",
+        "correspondence": {
+          "conclusion": "The target conjoins the two summability statements, unique existence of a source sequence and convergence at Filter.atTop to the neighborhood filter of the stated Somos constant for every source sequence.",
+          "correspondence": "The recurrence sum over Fin n runs from 0 through n−1. Replacing OEIS’s logarithmic summation index by j+1 and adjoining the zero term at 1 gives the Lean constant. The positive-index Lerch specialization and limit direction agree with the original comment.",
+          "definitions": "The Lean definitions specialize the Lerch series at z=1/2 and q=1, define the Somos constant using the exponential of the logarithmic series, and package the initial value and positive-index recurrence in a112302LPSource.",
+          "hypotheses": "The real sequence is indexed by natural numbers. The source predicate uses the initial value 1 and the recurrence for every positive index. Its predecessor indices lie in Fin n, so the kernel exponent n−k is positive.",
+          "reviewer": "site-review-peg4uiFfLpw_bZCu9zV1xi5_hrnd8gHwB114_QHXkxs",
+          "scope": "The original conjecture is the LP limit in Meijer’s OEIS comment. The frozen statement explicitly requires summability and unique existence to justify the definitions. The fixed Trureturing theorem covers every conjunct.",
+          "source_statement": "OEIS A112302 COMMENTS gives the initial value LP(0)=1, the convolution with Phi(1/2,n−k,1) for positive n and the conjecture that LP tends to the real constant whose decimal digits the entry lists."
+        },
+        "dependencies": "The frozen target imports Mathlib for real arithmetic, finite sums, infinite summation and filters. The evidence for complete resolution is the fixed Trureturing theorem. Coffey’s cited identity credits an intermediate constant evaluation.",
+        "domains": "The sequence has type ℕ → ℝ. The kernel exponent s is positive in its summability claim, j ranges over all naturals in both infinite series, and k lies in Fin n for each positive recurrence index.",
+        "evidence": {
+          "audit_sha256": "847ff12450a5c6581ff290764e0e4d88bb6d010d5b78c557d35ad7cb9d75f09a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3459d8f30ed0eede153b09d0ae18a27b247c8d0539fd1900158f0bcc7b2c2b58"
+        },
+        "nonvacuity": "The target requires an actual real sequence and proves uniqueness with ∃!. It also requires summability for both uses of the infinite sum, so the limit assertion refers to the intended objects.",
+        "preparer": "site-publication-3a03e156096aa25c5977652c7f9fcab063533661",
+        "reviewer": "site-review-peg4uiFfLpw_bZCu9zV1xi5_hrnd8gHwB114_QHXkxs",
+        "source_sha256": "9366a39765a490eeff1444e9a4c34299b50f40b3704ba63820f1defb73e43b81",
+        "target_digest": "452b6e0df0378346c93484fbd1b5d93de6e53df331b261df74637dc137b26e31"
+      },
       "source": {
         "authors": [
           "Johannes W. Meijer"
@@ -34,7 +58,7 @@
         "revision": "3a03e156096aa25c5977652c7f9fcab063533661",
         "sha256": "9366a39765a490eeff1444e9a4c34299b50f40b3704ba63820f1defb73e43b81"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "452b6e0df0378346c93484fbd1b5d93de6e53df331b261df74637dc137b26e31"
     }
   }
