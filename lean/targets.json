@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153323-8E56-meijer-lerch-recurrence-somos-constant-limit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $s$, let $K_s$ be the following value of the Lerch transcendent\n\n$$\nK_s=\\Phi\\!\\left(\\tfrac12,s,1\\right)=\\sum_{j=0}^{\\infty}\\frac{(1/2)^j}{(j+1)^s}.\n$$\n\nA real sequence $a=(a_n)_{n\\ge 0}$ satisfies Meijer’s recurrence if $a_0=1$ and\n\n$$\na_n=\\frac{1}{n}\\sum_{k=0}^{n-1}K_{n-k}\\,a_k \\qquad(n\\ge 1).\n$$\n\nLet $\\sigma$ be the Somos constant, whose decimal digits are listed in OEIS A112302\n\n$$\n\\sigma=\\exp\\!\\left(\\sum_{j=0}^{\\infty}\\frac{\\log(j+1)}{2^{j+1}}\\right).\n$$\n\nMeijer conjectured that $a_n\\to\\sigma$ as $n\\to\\infty$. Show that each series defining $K_s$ and the series inside the exponential defining $\\sigma$ converge, that exactly one real sequence satisfies the recurrence with its initial value, and that every such sequence converges to $\\sigma$.",
+          "title": "Meijer’s Lerch recurrence limit conjecture for the Somos constant",
+          "value": "The conjecture connects a linear convolution recurrence built from the Lerch transcendent with the Somos constant. Summability and uniqueness make both sides of the limit claim well-defined."
+        },
+        "zh": {
+          "statement": "对每个正整数 $s$，记勒奇超越函数的下列取值为 $K_s$。\n\n$$\nK_s=\\Phi\\!\\left(\\tfrac12,s,1\\right)=\\sum_{j=0}^{\\infty}\\frac{(1/2)^j}{(j+1)^s}.\n$$\n\n称实数列 $a=(a_n)_{n\\ge 0}$ 满足梅耶尔的递推，若 $a_0=1$ 且对每个正整数 $n$ 均有下式。\n\n$$\na_n=\\frac{1}{n}\\sum_{k=0}^{n-1}K_{n-k}\\,a_k \\qquad(n\\ge 1).\n$$\n\n记索莫斯常数为 $\\sigma$，其十进制数位见 OEIS A112302。\n\n$$\n\\sigma=\\exp\\!\\left(\\sum_{j=0}^{\\infty}\\frac{\\log(j+1)}{2^{j+1}}\\right).\n$$\n\n梅耶尔猜想，当 $n\\to\\infty$ 时，$a_n\\to\\sigma$。证明定义各个 $K_s$ 的级数与定义 $\\sigma$ 时指数中的级数都收敛，恰有一个实数列满足上述初值和递推式，并且每个满足这两项条件的数列都收敛到 $\\sigma$。",
+          "title": "梅耶尔关于勒奇递推收敛于索莫斯常数的猜想",
+          "value": "该猜想把由勒奇超越函数构成的线性卷积递推与索莫斯常数联系起来。级数的可和性与递推数列的唯一存在性保证极限等式中的对象有明确的定义。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johannes W. Meijer"
+        ],
+        "locator": "OEIS A112302, COMMENTS, Johannes W. Meijer’s 27 June 2016 entry, the paragraph beginning “With Phi(z, p, q) the Lerch transcendent”. https://oeis.org/A112302#:~:text=Conjecture%3A%20Lim_%7Bn%20%2D%3E%20infinity%7D%20LP%28n%29",
+        "path": "README.md",
+        "prior_credit": "Johannes W. Meijer posed the LP-limit conjecture on 27 June 2016. Jonathan Sondow and Jwalin Bhatt supplied the constant formulas cited in A112302. Coffey’s 2015 preprint, Proposition 5(b), equation (1.25) at $t=2$, evaluates the intermediate constant series. Trureturing’s D5.S1.Recurrence.LerchSomosLimit.result proves the full recurrence-limit statement.",
+        "revision": "3a03e156096aa25c5977652c7f9fcab063533661",
+        "sha256": "9366a39765a490eeff1444e9a4c34299b50f40b3704ba63820f1defb73e43b81"
+      },
+      "state": "preparing",
+      "target_digest": "452b6e0df0378346c93484fbd1b5d93de6e53df331b261df74637dc137b26e31"
+    }
+  }
 }
